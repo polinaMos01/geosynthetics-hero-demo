@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Геоструктура — Концепция главной страницы и авторской анимации</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Presentation bar for switching Desktop / Mobile & clean recording -->
+  <div class="demo-bar" id="demoBar" role="region" aria-label="Панель демонстрации прототипа">
+    <div class="demo-bar__left">
+      <span class="demo-bar__dot" aria-hidden="true"></span>
+      <span class="demo-bar__title">Демо главной страницы · 3 концепции инженерной анимации</span>
+      <span class="demo-bar__hint">Наводите курсор на сцену или переключайте сценарии ниже</span>
+    </div>
+    <div class="demo-bar__controls">
+      <div class="viewport-switch" role="group" aria-label="Переключатель ширины экрана">
+        <button type="button" class="viewport-switch__btn is-active" data-viewport="desktop" aria-pressed="true">
+          Десктоп
+        </button>
+        <button type="button" class="viewport-switch__btn" data-viewport="mobile" aria-pressed="false">
+          Смартфон 390px
+        </button>
+      </div>
+      <button type="button" class="demo-bar__hide" id="hideDemoBar">Скрыть панель</button>
+    </div>
+  </div>
+
+  <button type="button" class="demo-bar-restore" id="restoreDemoBar">Показать панель</button>
+
+  <div class="viewport-shell" id="viewportShell">
+    <div class="site-frame">
+      <!-- Site Header -->
+      <header class="site-header">
+        <a href="#" class="brand" aria-label="Геоструктура — на главную">
+          <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="28" height="28" stroke="#121619" stroke-width="1.6" />
+            <line x1="11.33" y1="2" x2="11.33" y2="30" stroke="#121619" stroke-width="1.2" />
+            <line x1="20.66" y1="2" x2="20.66" y2="30" stroke="#121619" stroke-width="1.2" />
+            <line x1="2" y1="11.33" x2="30" y2="11.33" stroke="#121619" stroke-width="1.2" />
+            <line x1="2" y1="20.66" x2="30" y2="20.66" stroke="#121619" stroke-width="1.2" />
+            <rect x="11.33" y="11.33" width="9.33" height="9.33" fill="#1446A0" />
+          </svg>
+          <span>
+            <span class="brand__name">Геоструктура</span>
+            <span class="brand__sub">Завод геосинтетики</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="#catalog" class="site-nav__link">Каталог материалов</a>
+          <a href="#solutions" class="site-nav__link">Отраслевые решения</a>
+          <a href="#engineering" class="site-nav__link">Инжиниринг</a>
+          <a href="#production" class="site-nav__link">Производство</a>
+          <a href="#projects" class="site-nav__link">Проекты</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#tender" class="header-tender" data-open-modal="tender">Пригласить в тендер</a>
+          <button type="button" class="btn btn--primary btn--sm" data-open-modal="calc">Подобрать решение</button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" aria-label="Открыть меню" data-open-modal="calc">
+          <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+            <line x1="0" y1="1" x2="18" y2="1" stroke="#121619" stroke-width="1.6" />
+            <line x1="0" y1="7" x2="18" y2="7" stroke="#121619" stroke-width="1.6" />
+            <line x1="0" y1="13" x2="18" y2="13" stroke="#121619" stroke-width="1.6" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Hero Section -->
+      <main>
+        <section class="hero" aria-label="Первый экран">
+          <div class="hero__content">
+            <div class="hero__top">
+              <h1 class="hero__title">Геосинтетические материалы для устойчивых оснований</h1>
+              <p class="hero__lead">
+                Производим георешётки, геотекстиль и геомембраны с контролем прочности на разрыв до 200&nbsp;кН/м. Инженерный центр подбирает конструкцию под расчётную нагрузку и тип грунта.
+              </p>
+
+              <div class="hero__cta-row">
+                <button type="button" class="btn btn--primary" data-open-modal="calc">Подобрать материал</button>
+                <button type="button" class="btn btn--secondary" data-open-modal="engineer">Связаться с инженером</button>
+              </div>
+            </div>
+
+            <!-- 3 Animation Concepts Switcher -->
+            <div class="concept-panel">
+              <div class="concept-panel__header">
+                <span class="concept-panel__label">Концепции авторской анимации</span>
+                <span class="concept-panel__note">Выберите сценарий для просмотра</span>
+              </div>
+
+              <div class="concept-tabs" role="tablist" aria-label="Варианты авторской анимации">
+                <button type="button" class="concept-tab is-active" role="tab" aria-selected="true" data-scene="mesh">
+                  <span class="concept-tab__num">01</span>
+                  <span class="concept-tab__title">Сетка под нагрузкой</span>
+                  <span class="concept-tab__desc">Упругая реакция георешётки и перераспределение напряжений</span>
+                </button>
+
+                <button type="button" class="concept-tab" role="tab" aria-selected="false" data-scene="layers">
+                  <span class="concept-tab__num">02</span>
+                  <span class="concept-tab__title">Слои конструкции</span>
+                  <span class="concept-tab__desc">Интерактивный разрез дорожного и грунтового пирога</span>
+                </button>
+
+                <button type="button" class="concept-tab" role="tab" aria-selected="false" data-scene="lines">
+                  <span class="concept-tab__num">03</span>
+                  <span class="concept-tab__title">Трансформация линий</span>
+                  <span class="concept-tab__desc">Переход рельефа в армированную структуру по отраслям</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Interactive Canvas Stage -->
+          <div class="hero__stage" id="engineering">
+            <div class="stage-topbar">
+              <div class="stage-status">
+                <span class="stage-status__pulse" aria-hidden="true"></span>
+                <span id="stageStatusText">Георешётка СД-40 · Армирование</span>
+              </div>
+              <div class="stage-controls" id="stageControls">
+                <!-- Dynamically populated per scene -->
+              </div>
+            </div>
+
+            <div class="stage-canvas-wrap" id="stageWrap">
+              <canvas class="stage-canvas" id="geoCanvas"></canvas>
+
+              <div class="stage-telemetry" id="stageTelemetry" aria-live="polite">
+                <div class="telemetry-item">
+                  <span class="telemetry-item__label" id="telLabel1">Нагрузка в узле</span>
+                  <span class="telemetry-item__value is-accent" id="telVal1">118 кН/м²</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-item__label" id="telLabel2">Удлинение ребра</span>
+                  <span class="telemetry-item__value" id="telVal2">1.4 %</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-item__label" id="telLabel3">Материал</span>
+                  <span class="telemetry-item__value" id="telVal3">ПП СД-40</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Engineer Modal (demonstrates button & form states) -->
+  <div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-card__head">
+        <h2 class="modal-card__title" id="modalTitle">Подбор материала и расчёт</h2>
+        <button type="button" class="modal-close" id="closeModal" aria-label="Закрыть окно">✕</button>
+      </div>
+      <p class="modal-card__lead" id="modalLead">
+        Оставьте параметры объекта — инженер проверит нагрузки и подготовит спецификацию в течение рабочего дня.
+      </p>
+
+      <div class="modal-success" id="modalSuccess">
+        Запрос принят. В боевой версии здесь срабатывает передача в CRM и подтверждение с номером заявки.
+      </div>
+
+      <form id="requestForm">
+        <div class="form-field">
+          <label for="reqSector">Тип объекта</label>
+          <select id="reqSector" name="sector">
+            <option value="road">Автомобильная дорога / подъездные пути</option>
+            <option value="hydro">Гидротехническое сооружение / полигон</option>
+            <option value="industrial">Промышленная площадка / ж/д основание</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="reqContact">Имя и телефон или почта</label>
+          <input id="reqContact" name="contact" type="text" placeholder="Алексей, +7 (999) 000-00-00" required />
+        </div>
+        <button type="submit" class="btn btn--primary" style="width: 100%;">Отправить инженеру</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="animations.js"></script>
+</body>
+</html>
